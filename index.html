@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite especial</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(255, 182, 193, 0.75), rgba(255, 105, 180, 0.75)),
+        url("snoopy.png");
+      background-size: 95px;
+      background-repeat: repeat;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 28px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 330px;
+      z-index: 2;
+    }
+
+    .foto {
+      width: 120px;
+      max-width: 70%;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #ff3d7f;
+      font-size: 28px;
+      margin: 10px 0;
+    }
+
+    p {
+      color: #555;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    button {
+      border: none;
+      padding: 12px 25px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    #sim {
+      background: #ff3d7f;
+      color: white;
+    }
+
+    #sim:hover {
+      transform: scale(1.1);
+    }
+
+    #nao {
+      background: #ddd;
+      color: #333;
+      position: absolute;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        background-size: 75px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+
+      button {
+        font-size: 15px;
+        padding: 11px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <img src="chang.png" class="foto" alt="imagem fofa">
+
+    <h1>Quer sair comigo?</h1>
+
+    <p>
+      oi psiu saibel vamo sair pra comer cookies e tomar café?
+    </p>
+
+    <button id="sim" onclick="aceitou()">SIM</button>
+    <button id="nao" onmouseover="fugir()" ontouchstart="fugir()">NÃO</button>
+  </div>
+
+  <script>
+    function aceitou() {
+      document.body.innerHTML = `
+        <div style="
+          min-height: 100vh;
+          width: 100%;
+          background:
+            linear-gradient(rgba(255, 182, 193, 0.75), rgba(255, 105, 180, 0.75)),
+            url('snoopy.png');
+          background-size: 95px;
+          background-repeat: repeat;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-family: Arial, sans-serif;
+          text-align: center;
+          color: white;
+          padding: 20px;
+          box-sizing: border-box;
+        ">
+          <div>
+            <img src="chang.png" style="
+              width: 150px;
+              max-width: 70%;
+              border-radius: 25px;
+              margin-bottom: 15px;
+            ">
+
+            <h1 style="font-size: 42px; margin: 10px 0;">OMG</h1>
+            <p style="font-size: 24px;">THANK YOUUU, as flores do chang é pra ti</p>
+          </div>
+        </div>
+      `;
+
+      setTimeout(function() {
+        window.location.href = "https://www.youtube.com/watch?v=u8F62aJKqwg";
+      }, 5000);
+    }
+
+    function fugir() {
+      const botao = document.getElementById("nao");
+
+      const larguraTela = window.innerWidth;
+      const alturaTela = window.innerHeight;
+
+      const x = Math.random() * (larguraTela - 100);
+      const y = Math.random() * (alturaTela - 60);
+
+      botao.style.left = x + "px";
+      botao.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
